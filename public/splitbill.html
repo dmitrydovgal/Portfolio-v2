@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b12">
+<meta name="description" content="Split Bill: a Telegram Mini App for splitting restaurant bills. Case study by Dmitry Dovgal.">
+<title>Split Bill — Dmitry Dovgal</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Manrope:wght@400..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./case.css">
+<link rel="stylesheet" href="./gallery.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./pattern.js" defer></script>
+<script src="./gallery.js" defer></script>
+</head>
+<body class="case-page shots-page" style="--c:#ff7a52;--g:#1f110c;--steel:#c9431f;--nc:#2bea5f;--ng:#08190f">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 28 28"><path fill="currentColor" fill-rule="evenodd" d="M22.8595 0.0762976C22.9552 4.70457 22.8402 9.4263 22.8771 14.0115C24.4647 14.1236 26.3287 13.9589 27.889 14.0988C27.9412 15.3589 27.6744 16.5063 27.3476 17.5387C26.3923 20.5593 24.4764 22.7975 21.9516 24.2446C20.2822 25.2014 17.8111 25.8308 15.3334 25.3796C13.3223 25.0131 11.8127 24.2165 10.4788 23.1618C10.297 23.0176 10.1342 22.8205 9.90234 22.7427C9.80925 22.9271 9.85014 23.1461 9.85014 23.3538C9.85014 24.8521 9.87423 26.5043 9.79757 27.9467C8.27599 28.0179 6.64525 28.0179 4.99553 27.9467C4.91594 26.8347 4.96048 25.6961 4.96048 24.5414C4.96085 21.0543 4.99626 17.5519 4.96048 14.0641C4.57899 13.9706 4.15296 14.0115 3.73825 14.0119C2.47805 14.0119 1.1912 14.0243 0.00145846 13.9593C-0.0211755 12.7075 0.223782 11.5612 0.542848 10.5193C0.853151 9.50516 1.33394 8.59578 1.83481 7.77768C2.86283 6.09765 4.19312 4.6991 5.92096 3.77841C7.60025 2.884 9.97828 2.18563 12.5567 2.64342C14.5916 3.00484 16.0927 3.79556 17.3938 4.89587C17.5639 5.0397 17.7198 5.23829 17.9524 5.2978C18.044 4.95318 18.0049 4.43296 18.0049 3.97043C18.0049 3.11217 18.0224 2.23273 18.0224 1.2989C18.0224 1.00794 17.9294 0.0996616 18.1272 0.0416165C18.4054 -0.0397926 19.0067 0.0240935 19.3845 0.0240935C20.5366 0.0237284 21.768 -0.0142382 22.8595 0.0762976ZM17.4814 11.4794C17.3799 11.2377 17.2898 10.9869 17.1846 10.7635C16.9681 10.3039 16.5936 9.86766 16.2417 9.48873C15.8741 9.09264 15.459 8.77795 15.0194 8.4932C14.0053 7.83755 12.4662 7.31441 10.811 7.49767C9.1536 7.68093 7.85251 8.41289 6.91685 9.34854C5.85489 10.4105 4.97837 11.9047 5.01341 13.9761C6.56238 14.0509 8.27708 13.9604 9.81546 14.0458C9.91731 14.5536 9.90271 15.0319 10.0075 15.4776C10.316 16.7882 10.9384 17.8228 11.7536 18.6383C12.8108 19.6959 14.2619 20.5943 16.3289 20.5943C18.4164 20.5943 19.8448 19.7503 20.9565 18.6909C21.5066 18.167 21.9502 17.4869 22.2838 16.7524C22.6252 16.0011 22.8796 15.1107 22.8424 14.0805C21.695 14.0192 20.3855 14.0455 19.1928 14.0458C18.7712 14.0458 18.3484 14.0878 18.0053 13.9932C17.9334 13.0149 17.7793 12.1887 17.4814 11.4794Z"/></symbol></svg>
+<div class="loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header class="top">
+  <a class="logo" href="./index.html" aria-label="Dmitry Dovgal, home"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#mark"/></svg></a>
+  <nav aria-label="Main navigation"><a href="./index.html#work"><span class="roll"><span>Work</span><span aria-hidden="true">Work</span></span></a><a href="./index.html#info"><span class="roll"><span>Info</span><span aria-hidden="true">Info</span></span></a><a href="./index.html#contact"><span class="roll"><span>Contact</span><span aria-hidden="true">Contact</span></span></a></nav>
+</header>
+
+<main id="top">
+<section class="c-head">
+  <h1 class="stretch" data-stretch data-h=".36" data-text="Split Bill">Split Bill</h1>
+  <p class="c-sum" data-lines>Scan the receipt, pick what you ate, see who has paid.</p>
+  <div class="c-info">
+    <dl><div><dt>Project</dt><dd>Telegram Mini App, MVP</dd></div><div><dt>Work</dt><dd>Product design and front-end</dd></div><div><dt>Industry</dt><dd>Payments, social</dd></div><div><dt>Timeline</dt><dd>November 2026</dd></div></dl>
+    
+  </div>
+</section>
+
+<section class="c-story">
+  <article><h2>The product</h2><p>One person uploads the receipt and friends join by invitation. Everyone taps what they ordered, and the app keeps the total and the payment status.</p></article>
+  <article><h2>The task</h2><p>Group dinners end with a photo of the receipt, a calculator and a long chat. Shared dishes make a simple payment surprisingly stressful.</p></article>
+  <article><h2>The idea</h2><p>As light as a chat. Obvious for guests who open it once, and honest about money: it tracks who owes what and never holds funds.</p></article>
+</section>
+
+<section class="room open" data-scene="open" aria-label="Cover"><div class="pin"><figure style="--ar:1.3750"><img src="./media/cases/splitbill-case-01.webp" alt="Split Bill: Split the bill. Keep the good memories." width="1760" height="1280" decoding="async" fetchpriority="high"></figure></div></section>
+
+<section class="room"><div class="lead-h"><h2 class="stretch" data-stretch data-h=".26" data-text="All around">All around</h2><p data-lines>The whole way from a photo of the receipt to a settled table.</p></div><div class="room scene" data-scene="ring" data-grid style="--len:7.6"><div class="pin"><div class="ring"><figure style="--ar:0.4761;--mw:406px"><img src="./media/cases/splitbill-ph-01.webp" alt="Start a bill" width="338" height="710" decoding="async" loading="lazy"><figcaption>Start a bill</figcaption></figure><figure style="--ar:0.4761;--mw:406px"><img src="./media/cases/splitbill-ph-02.webp" alt="Upload the receipt" width="338" height="710" decoding="async" loading="lazy"><figcaption>Upload the receipt</figcaption></figure><figure style="--ar:0.4761;--mw:406px"><img src="./media/cases/splitbill-ph-03.webp" alt="Let it read" width="338" height="710" decoding="async" loading="lazy"><figcaption>Let it read</figcaption></figure><figure style="--ar:0.3427;--mw:425px"><img src="./media/cases/splitbill-ph-04.webp" alt="Pick your items" width="354" height="1033" decoding="async" loading="lazy"><figcaption>Pick your items</figcaption></figure><figure style="--ar:0.4470;--mw:425px"><img src="./media/cases/splitbill-ph-05.webp" alt="See your share" width="354" height="792" decoding="async" loading="lazy"><figcaption>See your share</figcaption></figure><figure style="--ar:0.4281;--mw:425px"><img src="./media/cases/splitbill-ph-06.webp" alt="Follow the group" width="354" height="827" decoding="async" loading="lazy"><figcaption>Follow the group</figcaption></figure><figure style="--ar:0.4761;--mw:406px"><img src="./media/cases/splitbill-ph-07.webp" alt="Your account" width="338" height="710" decoding="async" loading="lazy"><figcaption>Your account</figcaption></figure><figure style="--ar:0.4761;--mw:406px"><img src="./media/cases/splitbill-ph-08.webp" alt="Bill history" width="338" height="710" decoding="async" loading="lazy"><figcaption>Bill history</figcaption></figure><figure style="--ar:0.4761;--mw:406px"><img src="./media/cases/splitbill-ph-09.webp" alt="Bill details" width="338" height="710" decoding="async" loading="lazy"><figcaption>Bill details</figcaption></figure><figure style="--ar:0.4761;--mw:406px"><img src="./media/cases/splitbill-ph-10.webp" alt="Invite friends" width="338" height="710" decoding="async" loading="lazy"><figcaption>Invite friends</figcaption></figure><figure style="--ar:0.4761;--mw:406px"><img src="./media/cases/splitbill-ph-11.webp" alt="Statistics" width="338" height="710" decoding="async" loading="lazy"><figcaption>Statistics</figcaption></figure><figure style="--ar:0.4761;--mw:406px"><img src="./media/cases/splitbill-ph-12.webp" alt="Settings" width="338" height="710" decoding="async" loading="lazy"><figcaption>Settings</figcaption></figure></div></div></div></section>
+
+<section class="strip"><div class="lead-h"><h2 class="stretch" data-stretch data-h=".26" data-text="In detail">In detail</h2></div><div class="scene strip room" data-scene="strip" style="--len:5.3;background:none"><div class="pin"><div class="track"><figure style="--ar:1.4915"><button type="button" aria-label="Enlarge: A bill in three taps"><img src="./media/cases/splitbill-case-02.webp" alt="A bill in three taps" width="1760" height="1180" decoding="async" loading="lazy"></button><figcaption>A bill in three taps</figcaption></figure><figure style="--ar:1.4667"><button type="button" aria-label="Enlarge: Checking the receipt"><img src="./media/cases/splitbill-case-03.webp" alt="Checking the receipt" width="1760" height="1200" decoding="async" loading="lazy"></button><figcaption>Checking the receipt</figcaption></figure><figure style="--ar:1.1733"><button type="button" aria-label="Enlarge: Shared bill, personal and group summary"><img src="./media/cases/splitbill-case-04.webp" alt="Shared bill, personal and group summary" width="1760" height="1500" decoding="async" loading="lazy"></button><figcaption>Shared bill, personal and group summary</figcaption></figure><figure style="--ar:1.2394"><button type="button" aria-label="Enlarge: The complete flow"><img src="./media/cases/splitbill-case-05.webp" alt="The complete flow" width="1760" height="1420" decoding="async" loading="lazy"></button><figcaption>The complete flow</figcaption></figure><figure style="--ar:1.4915"><button type="button" aria-label="Enlarge: Profile and history"><img src="./media/cases/splitbill-case-06.webp" alt="Profile and history" width="1760" height="1180" decoding="async" loading="lazy"></button><figcaption>Profile and history</figcaption></figure><figure style="--ar:1.4915"><button type="button" aria-label="Enlarge: Invitations and statistics"><img src="./media/cases/splitbill-case-07.webp" alt="Invitations and statistics" width="1760" height="1180" decoding="async" loading="lazy"></button><figcaption>Invitations and statistics</figcaption></figure><figure style="--ar:1.6296"><button type="button" aria-label="Enlarge: Visual language"><img src="./media/cases/splitbill-case-08.webp" alt="Visual language" width="1760" height="1080" decoding="async" loading="lazy"></button><figcaption>Visual language</figcaption></figure></div></div></div></section>
+
+<section class="photo "><figure><img src="./media/cases/splitbill-home.webp" alt="Two Split Bill screens on a coral background" width="1676" height="1120" decoding="async" loading="lazy"></figure></section>
+
+<section class="tech" aria-labelledby="tech-h">
+  <h2 id="tech-h" data-lines>From a photo of a receipt to a settled table.</h2>
+  <dl class="nums"><div><dt>core screens</dt><dd>13</dd></div><div><dt>receipt languages</dt><dd>3</dd></div><div><dt>money held by the app</dt><dd>0</dd></div></dl>
+  <ol class="jobs">
+    <li><span class="fill" aria-hidden="true"></span><h3>Receipt</h3><div><p>Upload with on-device recognition in English, Russian and Ukrainian, then a review step for names, quantities and prices.</p></div></li>
+    <li><span class="fill" aria-hidden="true"></span><h3>Shared bill</h3><div><p>Every guest taps the items they ordered. Shared dishes are split between several people.</p></div></li>
+    <li><span class="fill" aria-hidden="true"></span><h3>Payment status</h3><div><p>A personal total with a one-tap “Mark as paid”, and an overview for the whole group.</p></div></li>
+    <li><span class="fill" aria-hidden="true"></span><h3>Invitations</h3><div><p>A link or a QR code, with a live list of everyone who has joined.</p></div></li>
+    <li><span class="fill" aria-hidden="true"></span><h3>Account</h3><div><p>History with filters, bill details, monthly statistics, settings and privacy.</p></div></li>
+    <li><span class="fill" aria-hidden="true"></span><h3>Visual language</h3><div><p>Coral, butter and ink on cream, set in Inter. Loading, error and empty states for every data screen.</p></div></li>
+  </ol>
+</section>
+
+<a class="next" href="./crocobit.html">
+  <span>Next case</span>
+  <strong class="stretch" data-stretch data-h=".3" data-text="CrocoBit">CrocoBit</strong>
+</a>
+</main>
+</body>
+</html>

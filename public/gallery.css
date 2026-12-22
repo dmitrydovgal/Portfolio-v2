@@ -1,0 +1,94 @@
+/* Case pages made of pictures. Without motion everything is a plain, complete layout; body.live turns the rooms into 3D scenes. */
+.shots-page .c-head h1{padding-bottom:.02em}
+.room{position:relative;background:var(--g)}
+.room figure,.photo figure,.open figure{margin:0}
+.room img{height:auto}
+.room .pattern{z-index:0}
+.pin{position:relative}
+.cap{display:none}
+
+/* Cover */
+.open{background:linear-gradient(var(--bg),var(--g) 60svh)}
+.open .pin{padding:0 var(--pad)}
+.open img{width:min(100%,100svh*var(--ar));height:auto;margin-inline:auto;border-radius:clamp(12px,1.6vw,26px)}
+
+/* Section with a stretched title */
+.lead-h{padding:clamp(90px,10vw,170px) var(--pad) clamp(20px,3vw,50px)}
+.lead-h .stretch{line-height:.86;color:var(--c)}
+.lead-h p{margin-top:clamp(24px,3vw,46px);max-width:24em;font:600 clamp(22px,2.3vw,40px)/1.12 var(--display);letter-spacing:-.01em;text-wrap:balance}
+
+/* Plain layouts of the 3D scenes */
+.ring,.orbit-in{display:flex;gap:24px;overflow-x:auto;padding:0 var(--pad) clamp(70px,8vw,130px)}
+.ring figure{flex:0 0 min(58vw,270px)}.orbit-in figure{flex:0 0 min(70vw,320px)}
+.ring img,.orbit-in img{width:100%}
+.ring figcaption,.fly figcaption{margin-top:16px;font-weight:600}
+.orbit .hero-img{flex:0 0 min(60vw,260px);width:min(60vw,260px)}
+.fly{display:grid;gap:clamp(40px,6vw,90px);padding:0 var(--pad) clamp(70px,8vw,130px)}
+.fly img{width:100%;border-radius:clamp(6px,.9vw,14px)}
+.long .sheet{width:min(100% - 2*var(--pad),900px);margin:0 auto;padding-bottom:90px}
+.card3d .cards{display:grid;place-items:center;padding:60px var(--pad) 110px}
+.card3d .cards img{grid-area:1/1;width:min(100%,640px)}.card3d .cards img+img{display:none}
+
+/* Gallery line */
+.strip{background:var(--steel);color:#fff}
+.strip .lead-h .stretch{color:#fff}
+.track{display:flex;align-items:center;gap:clamp(16px,2.4vw,44px);overflow-x:auto;padding:20px var(--pad) clamp(70px,8vw,130px)}
+.track figure{flex:none}
+.track button{all:unset;display:block;cursor:zoom-in;border-radius:clamp(12px,1.5vw,24px);overflow:hidden}
+.track button:focus-visible{outline:4px solid #fff;outline-offset:5px}
+.track img{width:auto;height:auto;width:min(86vw,60svh*var(--ar));aspect-ratio:var(--ar)}
+.track figcaption{margin-top:16px;font-weight:600;font-size:clamp(17px,1.35vw,21px)}
+
+/* Photo that grows to the edges in its own proportions */
+.photo{background:var(--g);overflow:clip;perspective:1500px}
+.photo img{width:100%;height:auto}
+
+/* 3D scenes */
+.live .room.scene{height:calc(var(--len)*100svh)}
+.live .scene>.pin{position:sticky;top:0;height:100svh;overflow:clip;padding:0;perspective:1500px;perspective-origin:50% 50%}
+.live .open{height:210svh}
+.live .open>.pin{position:sticky;top:0;height:100svh;overflow:clip;padding:0;display:grid;place-items:center;perspective:1500px}
+.live .open img{width:min(100vw,100svh*var(--ar));max-width:none;will-change:transform}
+.live .scene :is(.ring,.orbit-in,.fly){position:absolute;inset:0;display:block;padding:0;overflow:visible;transform-style:preserve-3d}
+.live .scene :is(.ring,.orbit-in,.fly) figure{position:absolute;left:50%;top:50%;will-change:transform;backface-visibility:visible}
+.live .scene figure figcaption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.live .ring figure{width:min(46vw,64svh*var(--ar))}
+.live .orbit-in figure{width:min(40vw,33svh*var(--ar),330px)}
+.live .orbit .hero-img{position:absolute;left:50%;top:50%;margin:0;width:min(84vw,76svh);max-width:none;will-change:transform}
+.live .fly figure{width:min(90vw,66svh*var(--ar),var(--mw))}
+.live .cap{display:block;position:absolute;z-index:5;left:var(--pad);right:var(--pad);bottom:var(--pad);pointer-events:none;font:800 clamp(40px,5.6vw,108px)/.94 var(--display);font-stretch:80%;letter-spacing:-.03em}
+.live .cap span{position:absolute;left:0;bottom:0;max-width:9em;overflow:clip;padding-bottom:.17em;margin-bottom:-.17em}
+.live .cap i{display:block;font-style:normal;transform:translateY(140%);transition:transform .45s var(--io)}
+.live .cap .on i{transform:none;transition:transform .8s .12s var(--out)}
+.live .long .sheet{position:absolute;left:50%;top:50%;width:min(94vw,1000px);padding:0;margin:0;will-change:transform}
+.live .long .pin::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--g),#0000 22%,#0000 62%,var(--g))}
+.live .card3d .cards{position:absolute;inset:0;padding:0;transform-style:preserve-3d}
+.live .card3d .cards img{display:block;position:absolute;left:50%;top:50%;width:min(80vw,96svh,820px);max-width:none;will-change:transform}
+.live .strip.scene>.pin{display:flex;align-items:center}
+.live .track{overflow:visible;padding:0;will-change:transform;transform-style:preserve-3d}
+.live .track figure{will-change:transform}
+.live .track img{width:min(84vw,68svh*var(--ar))}
+.live .track figure figcaption{position:static;width:auto;height:auto;clip-path:none;overflow:visible}
+.live .photo img{will-change:transform}
+
+/* Picture viewer */
+.view{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b0b12f5;color:var(--ink)}
+.view .pan{width:100%;height:100%;overflow:auto;display:grid;place-items:center;padding:80px var(--pad)}
+.view img{max-width:none;width:auto;height:auto;width:min(1760px,max(100%,900px));border-radius:12px}
+.view button{all:unset;position:fixed;z-index:2;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);cursor:pointer}
+.view button:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.view svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4}
+.view .x{right:var(--pad);top:16px}.view .p{left:var(--pad);bottom:16px}.view .n{right:var(--pad);bottom:16px}
+
+.shots-page .next{background:var(--ng);color:var(--nc)}
+.shots-page .tech{padding-top:clamp(90px,11vw,180px)}
+.shots-page .tech .jobs li{grid-template-columns:1.6fr 2fr}
+.shots-page .tech .nums+.jobs{margin-top:clamp(70px,8vw,120px)}
+.shots-page .tech .jobs{margin-bottom:clamp(100px,11vw,180px)}
+@media(hover:hover){.shots-page .next:hover{background:var(--nc);color:var(--ng)}.track img{transition:scale .9s var(--out)}.track button:hover img{scale:1.03}.view button:hover{background:var(--c)}}
+@media(max-width:760px){
+  .shots-page .tech .jobs li{grid-template-columns:1fr}
+  .live .ring figure{width:min(58vw,56svh*var(--ar))}
+  .live .cap{bottom:28px}.live .orbit-in figure{width:min(36vw,30svh*var(--ar))}
+}
+.fly img{outline:1px solid #ffffff24;outline-offset:-1px}

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b12">
+<meta name="description" content="The product and visual design portfolio of Dmitry Dovgal.">
+<title>Dmitry Dovgal — Product & Visual Designer</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./style.css">
+<script>document.documentElement.classList.add('js')</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<!-- For the 3D first screen: loaded together, not one after another -->
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/SVGLoader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/TTFLoader.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/opentype.module.js">
+<link rel="preload" as="fetch" crossorigin href="https://fonts.gstatic.com/s/archivo/v25/k3k6o8UDI-1M0wlSV9XAw6lQkqWY8Q-EsJaRE-NWIDdgffTTtDRp8A.ttf">
+<link rel="preload" as="fetch" crossorigin href="https://fonts.gstatic.com/s/archivo/v25/k3k6o8UDI-1M0wlSV9XAw6lQkqWY8Q82sJaRE-NWIDdgffTTtDRp8A.ttf">
+<link rel="preload" as="fetch" crossorigin href="https://fonts.gstatic.com/s/archivo/v25/k3k6o8UDI-1M0wlSV9XAw6lQkqWY8Q8EsJaRE-NWIDdgffTTtDRp8A.ttf">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/matter-js@0.20.0/build/matter.min.js" defer></script>
+<script src="./core.js" defer></script>
+<script src="./pattern.js" defer></script>
+<script src="./main.js" defer></script>
+<script src="./hero3d.js" type="module"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 28 28"><path fill="currentColor" fill-rule="evenodd" d="M22.8595 0.0762976C22.9552 4.70457 22.8402 9.4263 22.8771 14.0115C24.4647 14.1236 26.3287 13.9589 27.889 14.0988C27.9412 15.3589 27.6744 16.5063 27.3476 17.5387C26.3923 20.5593 24.4764 22.7975 21.9516 24.2446C20.2822 25.2014 17.8111 25.8308 15.3334 25.3796C13.3223 25.0131 11.8127 24.2165 10.4788 23.1618C10.297 23.0176 10.1342 22.8205 9.90234 22.7427C9.80925 22.9271 9.85014 23.1461 9.85014 23.3538C9.85014 24.8521 9.87423 26.5043 9.79757 27.9467C8.27599 28.0179 6.64525 28.0179 4.99553 27.9467C4.91594 26.8347 4.96048 25.6961 4.96048 24.5414C4.96085 21.0543 4.99626 17.5519 4.96048 14.0641C4.57899 13.9706 4.15296 14.0115 3.73825 14.0119C2.47805 14.0119 1.1912 14.0243 0.00145846 13.9593C-0.0211755 12.7075 0.223782 11.5612 0.542848 10.5193C0.853151 9.50516 1.33394 8.59578 1.83481 7.77768C2.86283 6.09765 4.19312 4.6991 5.92096 3.77841C7.60025 2.884 9.97828 2.18563 12.5567 2.64342C14.5916 3.00484 16.0927 3.79556 17.3938 4.89587C17.5639 5.0397 17.7198 5.23829 17.9524 5.2978C18.044 4.95318 18.0049 4.43296 18.0049 3.97043C18.0049 3.11217 18.0224 2.23273 18.0224 1.2989C18.0224 1.00794 17.9294 0.0996616 18.1272 0.0416165C18.4054 -0.0397926 19.0067 0.0240935 19.3845 0.0240935C20.5366 0.0237284 21.768 -0.0142382 22.8595 0.0762976ZM17.4814 11.4794C17.3799 11.2377 17.2898 10.9869 17.1846 10.7635C16.9681 10.3039 16.5936 9.86766 16.2417 9.48873C15.8741 9.09264 15.459 8.77795 15.0194 8.4932C14.0053 7.83755 12.4662 7.31441 10.811 7.49767C9.1536 7.68093 7.85251 8.41289 6.91685 9.34854C5.85489 10.4105 4.97837 11.9047 5.01341 13.9761C6.56238 14.0509 8.27708 13.9604 9.81546 14.0458C9.91731 14.5536 9.90271 15.0319 10.0075 15.4776C10.316 16.7882 10.9384 17.8228 11.7536 18.6383C12.8108 19.6959 14.2619 20.5943 16.3289 20.5943C18.4164 20.5943 19.8448 19.7503 20.9565 18.6909C21.5066 18.167 21.9502 17.4869 22.2838 16.7524C22.6252 16.0011 22.8796 15.1107 22.8424 14.0805C21.695 14.0192 20.3855 14.0455 19.1928 14.0458C18.7712 14.0458 18.3484 14.0878 18.0053 13.9932C17.9334 13.0149 17.7793 12.1887 17.4814 11.4794Z"/></symbol></svg>
+
+<div class="loader" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>0</b></div>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Dmitry Dovgal, home"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#mark"/></svg></a>
+  <nav aria-label="Main navigation">
+    <a href="#work"><span class="roll"><span>Work</span><span aria-hidden="true">Work</span></span></a><a href="#info"><span class="roll"><span>Info</span><span aria-hidden="true">Info</span></span></a><a href="#contact"><span class="roll"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-in">
+    <h1 class="name" aria-label="Dmitry Dovgal">
+      <span class="stretch" data-stretch data-h=".4" aria-hidden="true">DMITRY</span>
+      <span class="stretch" data-stretch data-h=".4" aria-hidden="true">DOVGAL</span>
+    </h1>
+    <div class="object" id="object" aria-hidden="true"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#mark"/></svg></div>
+    <div class="figure-caps">
+      <p class="figure-cap"><span><i>Digital</i></span><span><i>products</i></span></p>
+      <p class="figure-cap"><span><i>Web3</i></span><span><i>platforms</i></span></p>
+      <p class="figure-cap"><span><i>AI</i></span><span><i>products</i></span></p>
+      <p class="figure-cap"><span><i>Interactive</i></span><span><i>3D</i></span></p>
+      <p class="figure-cap"><span><i>Clear</i></span><span><i>interfaces</i></span></p>
+    </div>
+  </div>
+</section>
+
+<section class="say" aria-labelledby="say-h">
+  <div class="say-pin">
+    <h2 class="sr" id="say-h">Good design isn’t just about how things look. It’s about how they work.</h2>
+    <div class="say-text"><span aria-hidden="true"><span class="w">Good</span> <span class="w">design</span> <span class="w">isn’t</span> <span class="w">just</span> <span class="w">about</span> <span class="w">how</span> <span class="w">things</span> <span class="w">look.</span> <span class="w">It’s</span> <span class="w">about</span> <span class="w">how</span> <span class="w">they</span> </span><span class="w work-word"><span aria-hidden="true">w</span><button class="switch" type="button" role="switch" aria-checked="false" aria-label="Turn the light on"><i></i></button><span aria-hidden="true">rk.</span></span></div>
+  </div>
+</section>
+
+<section class="intro">
+  <p class="lead" data-lines>I create thoughtful digital products and visual experiences that balance user needs, business objectives and aesthetics.</p>
+  <dl class="facts">
+    <div><dt>Years of experience</dt><dd><span data-count="10">10</span>+</dd></div>
+    <div><dt>Core expertise</dt><dd>UI/UX</dd></div>
+    <div><dt>Product focus</dt><dd>Web3</dd></div>
+  </dl>
+</section>
+
+<section class="work" id="work" aria-labelledby="work-h">
+  <h2 class="slide" id="work-h"><span data-slide="-1">Featured</span> <span data-slide="1">work</span></h2>
+  <div class="stack"><div class="tunnel">
+    <article class="case flip vitworker" style="--c:#5aa5ff;--g:#07111f">
+      <a href="./vitworker.html" aria-label="Vitworker: interactive 3D website for a steel company">
+        <h3 class="stretch" data-stretch data-h=".235" data-text="Vitworker">Vitworker</h3>
+        <div class="case-row">
+          <div class="shot" style="--ar:1280/720"><video width="1280" height="720" src="./media/vitworker/card.mp4" poster="./media/vitworker/card.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+          <div class="case-info"><p class="what">Interactive 3D website for a steel company</p><p class="tags">Web design, 3D, motion, WebGL</p><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></span></div>
+        </div>
+      </a>
+    </article>
+    <article class="case beexpay" style="--c:#c9bfff;--g:#14121f">
+      <a href="./beexpay.html" aria-label="BeeXPay App: Crypto banking">
+        <h3 class="stretch" data-stretch data-h=".235" data-text="BeeXPay App">BeeXPay App</h3>
+        <div class="case-row">
+          <div class="shot" style="--ar:1676/1120"><img width="1676" height="1120" src="./media/cases/beexpay-01.webp" alt="BeeXPay crypto banking app and card" crossorigin="anonymous"></div>
+          <div class="case-info"><p class="what">Crypto banking</p><p class="tags">Product design, Web3, 3D, animation</p><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></span></div>
+        </div>
+      </a>
+    </article>
+    <article class="case flip superearn" style="--c:#ffd42e;--g:#191608">
+      <a href="./superearn.html" aria-label="SuperEarn App: Non-custodial multichain portal to decentralized finance">
+        <h3 class="stretch" data-stretch data-h=".235" data-text="SuperEarn App">SuperEarn App</h3>
+        <div class="case-row">
+          <div class="shot" style="--ar:1676/1120"><img width="682" height="1024" src="./media/cases/superearn-04.webp" alt="Yellow SuperEarn lightning mascot in sunglasses holding a coffee" crossorigin="anonymous"></div>
+          <div class="case-info"><p class="what">Non-custodial multichain portal to decentralized finance</p><p class="tags">App, product design, Web3</p><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></span></div>
+        </div>
+      </a>
+    </article>
+    <article class="case splitbill" style="--c:#ff7a52;--g:#1f110c">
+      <a href="./splitbill.html" aria-label="Split Bill: Telegram Mini App for splitting bills">
+        <h3 class="stretch" data-stretch data-h=".235" data-text="Split Bill">Split Bill</h3>
+        <div class="case-row">
+          <div class="shot" style="--ar:1676/1120"><img width="1676" height="1120" src="./media/cases/splitbill-home.webp" alt="Split Bill app screens: home and shared bill" loading="lazy" crossorigin="anonymous"></div>
+          <div class="case-info"><p class="what">Telegram Mini App for splitting bills</p><p class="tags">Product design, fintech, mobile</p><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></span></div>
+        </div>
+      </a>
+    </article>
+    <article class="case flip crocobit" style="--c:#2bea5f;--g:#08190f">
+      <a href="./crocobit.html" aria-label="CrocoBit: Crypto-trading GameFi platform">
+        <h3 class="stretch" data-stretch data-h=".235" data-text="CrocoBit">CrocoBit</h3>
+        <div class="case-row">
+          <div class="shot" style="--ar:1676/1120"><img width="1676" height="1120" src="./media/cases/crocobit-home-preview.webp" alt="CrocoBit GameFi characters" loading="lazy" crossorigin="anonymous"></div>
+          <div class="case-info"><p class="what">Crypto-trading GameFi platform</p><p class="tags">Web design, crypto, illustration</p><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></span></div>
+        </div>
+      </a>
+    </article>
+    <article class="case eva-dex" style="--c:#3fd9c0;--g:#081917">
+      <a href="./niradex.html" aria-label="NiraDex: Web3 trading platform">
+        <h3 class="stretch" data-stretch data-h=".235" data-text="NiraDex">NiraDex</h3>
+        <div class="case-row">
+          <div class="shot" style="--ar:838/559"><img width="838" height="559" src="./media/cases/niradex-home.webp" alt="NiraDex trading platform dashboard" loading="lazy" crossorigin="anonymous"></div>
+          <div class="case-info"><p class="what">Web3 trading platform</p><p class="tags">SaaS, design, Web3, 3D, animation</p><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></span></div>
+        </div>
+      </a>
+    </article>
+    <article class="case flip artbot" style="--c:#8d8fff;--g:#0f1030">
+      <a href="./artbot.html" aria-label="ArtBot: AI LegalTech platform">
+        <h3 class="stretch" data-stretch data-h=".235" data-text="ArtBot">ArtBot</h3>
+        <div class="case-row">
+          <div class="shot" style="--ar:1676/1120"><img width="1676" height="1120" src="./media/cases/artbot-01.webp" alt="ArtBot AI chat interface on a smartphone" loading="lazy" crossorigin="anonymous"></div>
+          <div class="case-info"><p class="what">AI LegalTech platform</p><p class="tags">Web concept, AI, branding</p><span class="go"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></span></div>
+        </div>
+      </a>
+    </article>
+  </div></div>
+</section>
+
+<section class="info" id="info" aria-labelledby="info-h">
+  <div class="bio">
+    <div class="portrait"><canvas id="portrait" role="img" aria-label="Halftone portrait of Dmitry Dovgal"></canvas></div>
+    <div class="bio-text">
+      <h2 id="info-h" data-lines>Turning complex requirements into clear, intuitive experiences.</h2>
+      <p>Product designer with 10+ years of experience creating digital products, web applications, and user-centered interfaces. Focused on Web3, fintech, SaaS, and B2B platforms, from early concepts and user flows to polished UI and developer handoff.</p>
+      <a class="pill" href="https://dmitrydovgal.github.io/Portfolio/cv-dmitry-dovgal.pdf" target="_blank" rel="noreferrer"><span class="roll"><span>Check CV</span><span aria-hidden="true">Check CV</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+    </div>
+  </div>
+  <ol class="jobs">
+    <li><span class="fill" aria-hidden="true"></span><span class="yr">2020 – Present</span><h3>UI/UX &amp; Product Designer</h3><div><strong>Freeblock.dev</strong><p>Digital products and web experiences across Web3, blockchain, fintech, SaaS, B2B and AI: dashboards, admin panels, design systems, user flows, prototypes and developer handoff.</p></div></li>
+    <li><span class="fill" aria-hidden="true"></span><span class="yr">2018 – 2019</span><h3>Graphic &amp; Web Designer</h3><div><strong>Promo Group Company, remote</strong><p>Websites, landing pages and digital marketing materials.</p></div></li>
+    <li><span class="fill" aria-hidden="true"></span><span class="yr">2014 – 2018</span><h3>Graphic &amp; Web Designer</h3><div><strong>Freelance</strong><p>Websites, landing pages, brand assets and digital interfaces, working directly with clients from concept to delivery.</p></div></li>
+    <li><span class="fill" aria-hidden="true"></span><span class="yr">2007 – 2012</span><h3>Automation Control Systems</h3><div><strong>Kryvyi Rih National University</strong><p>Specialist Degree.</p></div></li>
+  </ol>
+  <div class="pit" id="pit">
+    <h2>Pick up<br>my tools</h2>
+    <ul><li>UI/UX Design</li><li>Product Design</li><li>User Flows</li><li>Wireframing</li><li>Prototyping</li><li>Interaction Design</li><li>Responsive Design</li><li>Web3 &amp; Blockchain</li><li>Fintech</li><li>SaaS</li><li>B2B</li><li>AI Products</li><li>Dashboards</li><li>Design Systems</li><li>Design Tokens</li><li>Data Visualization</li><li class="tool">Figma</li><li class="tool">Photoshop</li><li class="tool">Illustrator</li><li class="tool">After Effects</li><li class="tool">ChatGPT</li><li class="tool">Claude</li><li class="tool">Google Stitch</li><li class="tool">Cursor</li><li class="tool">Codex</li><li class="tool">HTML</li><li class="tool">CSS</li></ul>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" aria-label="Get in touch">
+    <span class="stretch" data-stretch data-h=".36" aria-hidden="true">GET IN</span>
+    <span class="stretch" data-stretch data-h=".36" aria-hidden="true">TOUCH</span>
+  </h2>
+  <div class="contact-row">
+    <p>Have a project in mind? Let’s create something meaningful together.</p>
+    <a class="mail" href="mailto:dmitriy.dovgal28@gmail.com"><span class="roll"><span>dmitriy.dovgal28@gmail.com</span><span aria-hidden="true">dmitriy.dovgal28@gmail.com</span></span></a>
+  </div>
+  <nav class="links" aria-label="Contact links">
+    <a href="https://t.me/dmitry_dovgal28" target="_blank" rel="noreferrer"><span class="roll"><span>Telegram</span><span aria-hidden="true">Telegram</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+    <a href="https://www.behance.net/dmitry_dovgal" target="_blank" rel="noreferrer"><span class="roll"><span>Behance</span><span aria-hidden="true">Behance</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+    <a href="https://www.linkedin.com/in/dmitry-dovgal-58674675/" target="_blank" rel="noreferrer"><span class="roll"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7 5h12v12"/></svg></a>
+  </nav>
+  <footer><span>© <span id="year">2026</span> Dmitry Dovgal</span><a href="#top"><span class="roll"><span>Back to top</span><span aria-hidden="true">Back to top</span></span></a></footer>
+</section>
+</main>
+<div class="tip" aria-hidden="true"><span>View case</span></div>
+</body>
+</html>
