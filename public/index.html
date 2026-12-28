@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./reel.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <!-- For the 3D first screen: loaded together, not one after another -->
@@ -28,6 +29,7 @@
 <script src="./core.js" defer></script>
 <script src="./pattern.js" defer></script>
 <script src="./main.js" defer></script>
+<script src="./reel.js" defer></script>
 <script src="./hero3d.js" type="module"></script>
 </head>
 <body>
@@ -46,8 +48,8 @@
 <section class="hero">
   <div class="hero-in">
     <h1 class="name" aria-label="Dmitry Dovgal">
-      <span class="stretch" data-stretch data-h=".4" aria-hidden="true">DMITRY</span>
-      <span class="stretch" data-stretch data-h=".4" aria-hidden="true">DOVGAL</span>
+      <span class="stretch" data-stretch data-h=".33" aria-hidden="true">DMITRY</span>
+      <span class="stretch" data-stretch data-h=".33" aria-hidden="true">DOVGAL</span>
     </h1>
     <div class="object" id="object" aria-hidden="true"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#mark"/></svg></div>
     <div class="figure-caps">
@@ -57,6 +59,11 @@
       <p class="figure-cap"><span><i>Interactive</i></span><span><i>3D</i></span></p>
       <p class="figure-cap"><span><i>Clear</i></span><span><i>interfaces</i></span></p>
     </div>
+    <a class="reel-btn" href="./media/showreel/showreel.mp4" aria-haspopup="dialog" aria-label="Play showreel 2026, 1 minute 20 seconds">
+      <span class="reel-thumb"><video width="640" height="360" src="./media/showreel/loop.mp4" poster="./media/showreel/loop.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></span>
+      <span class="reel-name"><b>Play showreel</b><small>2026, 1:20</small></span>
+      <span class="reel-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+    </a>
   </div>
 </section>
 

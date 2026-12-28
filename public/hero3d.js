@@ -309,7 +309,7 @@ async function init() {
       // For the grid in main.js: how large the throat looks, px, and how far the wall still is, in doublings.
       const gap = far - end - lead; window.heroThroat = w < 1 && gap > 1 ? (throat * far) / gap : 1e5; window.heroZoom = Math.log2(far / (far - end));
     }
-    if (!visible) return;
+    if (!visible || window.reelOpen) return;                       // the showreel covers the screen, see reel.js
     const t = now / 1000, k = w > 0 ? F : Math.min(F - 1, Math.floor(q)), m = w > 0 ? clamp((w - 0.01) / 0.4) : clamp((q - k - 0.04) / 0.62), first = k === 0 ? m : 1;   // first: how far the name has come apart
     pos = k + m;
     mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;

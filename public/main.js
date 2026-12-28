@@ -127,7 +127,7 @@ function hovers() {
     const el = pointer.x > -1 && document.elementFromPoint(pointer.x, pointer.y);
     tip.classList.toggle('show', !!(el && el.closest('.shot')));
   });
-  $$('.pill,.go').forEach((el) => { // magnetic
+  $$('.pill,.go,.reel-btn').forEach((el) => { // magnetic
     const area = el.closest('.case > a') || el;
     area.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(), dx = e.clientX - r.left - r.width / 2, dy = e.clientY - r.top - r.height / 2, on = Math.hypot(dx, dy) < r.width; gsap.to(el, { x: on ? dx * 0.3 : 0, y: on ? dy * 0.3 : 0, duration: 0.6, ease: 'power3' }); });
     area.addEventListener('pointerleave', () => gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: 'elastic.out(1,.4)' }));
@@ -243,7 +243,7 @@ async function start() {
   portrait(); pit(); hovers(); header();
   if (!motion) { loader.remove(); window.introDone = true; window.dispatchEvent(new Event('intro')); return; }
 
-  lenis = scenes(); lenis?.stop();
+  lenis = window.scroller = scenes(); lenis?.stop();             // scroller: stopped by reel.js too
   moveLines();
   if (/\/(vitworker|beexpay|superearn|splitbill|crocobit|niradex|artbot)\.html/.test(document.referrer)) {            // back from a case: no loader, straight to the work
     loader.remove(); window.introDone = true; window.dispatchEvent(new Event('intro')); lenis?.start(); ScrollTrigger.refresh();
