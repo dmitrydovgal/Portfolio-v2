@@ -113,8 +113,7 @@ function pit() {
 
 /* ---------- Hovers that depend on cursor position ---------- */
 function hovers() {
-  const tip = $('.tip'), clip = $('.vitworker video');
-  if (clip) new IntersectionObserver(([e]) => { if (e.isIntersecting && !calm) clip.play().catch(() => {}); else clip.pause(); }).observe(clip);
+  const tip = $('.tip');
   $$('.jobs li').forEach((li) => {
     const side = (e) => { const r = li.getBoundingClientRect(); li.style.setProperty('--from', e.clientY < r.top + r.height / 2 ? '-101%' : '101%'); };
     li.addEventListener('pointerenter', (e) => { side(e); const f = $('.fill', li); f.style.transition = 'none'; f.style.transform = `translateY(${li.style.getPropertyValue('--from')})`; f.getBoundingClientRect(); f.style.transition = f.style.transform = ''; });
@@ -145,15 +144,18 @@ sw.addEventListener('click', () => setSwitch(sw.getAttribute('aria-checked') !==
 function tunnel(lenis) {
   const stack = $('.stack'), room = $('.tunnel'), cases = $$('.case'), n = cases.length;
   stack.classList.add('deep');
-  const parts = cases.map((c) => ({ link: $('a', c), title: $('h3', c), shot: $('.shot', c), info: $('.case-info', c), line: lines.find((l) => l.el === $('h3', c)), tint: c.style.getPropertyValue('--c').trim() }));
+  const parts = cases.map((c) => ({ link: $('a', c), title: $('h3', c), shot: $('.shot', c), clip: $('video', c), info: $('.case-info', c), line: lines.find((l) => l.el === $('h3', c)), tint: c.style.getPropertyValue('--c').trim() }));
   const draw = pattern(room, { line: 0.07, glow: 0.08 }), fade = (v) => { const t = Math.min(1, Math.max(0, v)); return t * t * (3 - 2 * t); };
   let p = 0, way = 0, tx = 0, ty = 0, px = 0, py = 0;
+  // Only the clip in front of the visitor runs. The next ones are fetched one case ahead.
+  const play = (v, on) => { if (!v || v.on === on) return; v.on = on; if (on) v.play().catch(() => {}); else v.pause(); };
   // Each case holds still for a part of its way, so it can be read and clicked.
   const place = (v) => { const k = Math.min(n - 1, Math.floor(v)), f = v - k; return k + (f < 0.3 ? f * 0.1 : 0.03 + 0.97 * gsap.parseEase('sine.inOut')((f - 0.3) / 0.7)); };
   const paint = () => {
     const W = innerWidth, slim = W < 761;
     cases.forEach((c, i) => {
       const d = i - p, side = i % 2 ? 1 : -1, off = d >= 0.95 || d < -0.72, live = Math.abs(d) < 0.4, { title, shot, info } = parts[i];
+      play(parts[i].clip, !off);
       c.style.visibility = off ? 'hidden' : 'visible'; c.style.pointerEvents = live ? 'auto' : 'none'; c.style.zIndex = n - i;
       if (parts[i].line) parts[i].line.still = Math.abs(d) > 0.12;
       if (off) return;
@@ -171,11 +173,12 @@ function tunnel(lenis) {
   const st = ScrollTrigger.create({ trigger: stack, start: 'top top', end: 'bottom bottom', onUpdate: (s) => { way = place(s.progress * (n - 1 + 0.3)); }, onRefresh: (s) => { way = place(s.progress * (n - 1 + 0.3)); } });
   room.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { tx = (e.clientX / innerWidth) * 2 - 1; ty = (e.clientY / innerHeight) * 2 - 1; } }, { passive: true });
   gsap.ticker.add(() => {
-    const r = stack.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+    const r = stack.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) { parts.forEach(({ clip }) => play(clip, false)); return; }
     // While the room scrolls into view the first case is still on its way out of the depth.
     p = way - 0.62 * Math.min(1, Math.max(0, r.top / innerHeight)) ** 1.2;
     px += (tx - px) * 0.07; py += (ty - py) * 0.07;
     paint();
+    parts.forEach(({ clip }, i) => { if (clip && clip.preload === 'none' && Math.abs(i - p) < 1.7) clip.preload = 'auto'; });
     const open = r.top < innerHeight * 0.4 && r.bottom > innerHeight * 0.75, over = mouse && pointer.x > -1;
     draw(+open, 1 + p * 0.5, parts[Math.min(n - 1, Math.max(0, Math.round(p)))].tint, over ? pointer.x : -9999, over ? pointer.y - Math.max(0, r.top) : -9999);
   });
@@ -245,7 +248,7 @@ async function start() {
 
   lenis = window.scroller = scenes(); lenis?.stop();             // scroller: stopped by reel.js too
   moveLines();
-  if (/\/(vitworker|beexpay|superearn|splitbill|crocobit|niradex|artbot)\.html/.test(document.referrer)) {            // back from a case: no loader, straight to the work
+  if (/\/(vitworker|beexpay|superearn|splitbill|aurelia|ledger|freeblock)\.html/.test(document.referrer)) {            // back from a case: no loader, straight to the work
     loader.remove(); window.introDone = true; window.dispatchEvent(new Event('intro')); lenis?.start(); ScrollTrigger.refresh();
     const to = location.hash.length > 1 && $(location.hash);
     if (to && lenis) lenis.scrollTo(to, { immediate: true, force: true });
