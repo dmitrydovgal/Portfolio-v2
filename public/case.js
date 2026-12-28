@@ -18,12 +18,6 @@ function player() {
   new IntersectionObserver(([e]) => { if (e.isIntersecting && !stopped) start(); else if (!e.isIntersecting) v.pause(); }, { threshold: 0.25 }).observe(v);
 }
 
-/* ---------- Looped clips inside the mock-ups play only in view ---------- */
-function loops() {
-  const io = new IntersectionObserver((list) => list.forEach(({ target: v, isIntersecting }) => { if (isIntersecting && !calm) v.play().catch(() => {}); else v.pause(); }), { rootMargin: '120px' });
-  $$('video[data-loop]').forEach((v) => io.observe(v));
-}
-
 function motion() {
   const lenis = smoothScroll(), wide = innerWidth > 900;
   moveLines();

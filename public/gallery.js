@@ -19,7 +19,7 @@ const words = (list) => list.map((f) => $('figcaption', f)?.textContent || '');
 const scenes = {
   // The cover stands up from the floor and grows until it touches the edges.
   open(room) {
-    const img = $('img', room);
+    const img = $('img,video', room);
     return (p, enter) => {
       const t = ease((enter * 0.55 + p * 1.1) / 1.2);
       img.style.transform = `translateY(${(1 - t) * 14}vh) rotateX(${(1 - t) * 52}deg) scale(${lerp(0.62, 1, t)})`;
@@ -119,6 +119,8 @@ const scenes = {
   },
 };
 
+if (typeof signature === 'object') Object.assign(scenes, signature);        // scenes of single cases, see signature.js
+
 /* ---------- One loop moves only the rooms that are on screen ---------- */
 function stage() {
   const rooms = $$('[data-scene]').map((room) => {
@@ -172,7 +174,7 @@ function motion() {
 }
 
 (async () => {
-  header(); viewer();
+  header(); viewer(); loops();
   await startLines();
-  if (!calm && window.gsap && window.ScrollTrigger) motion(); else $('.loader')?.remove();
+  if (!calm && window.gsap && window.ScrollTrigger) motion(); else { $('.loader')?.remove(); $$('video[data-src]').forEach((v) => { v.src = v.dataset.src; v.controls = true; }); }
 })();

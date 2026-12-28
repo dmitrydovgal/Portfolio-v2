@@ -138,3 +138,9 @@ async function startLines() {
   addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(remeasure, 120); });
 }
 const moveLines = () => gsap.ticker.add(() => { const now = performance.now(); lines.forEach((l) => l.frame(now)); });
+
+/* ---------- Looped clips inside the mock-ups play only in view ---------- */
+function loops() {
+  const io = new IntersectionObserver((list) => list.forEach(({ target: v, isIntersecting }) => { if (isIntersecting && !calm) v.play().catch(() => {}); else v.pause(); }), { rootMargin: '120px' });
+  $$('video[data-loop]').forEach((v) => io.observe(v));
+}
